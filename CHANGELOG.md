@@ -1,5 +1,8 @@
 ## CHANGELOG
 
+v2.13.4
+-   No changes in the code. Releases are published from GitHub Actions, so npm shows the provenance of the package: the commit and the workflow it was built from
+
 v2.13.3
 -   Security fix in `url`
 -   Fix: `url` rejects a dot after the host (`https://example.com.`), host labels longer than 63 characters and ports above 65535, and accepts one-digit ports (`https://example.com:8`). Unicode hosts, `localhost` and IPv4 addresses pass as before
