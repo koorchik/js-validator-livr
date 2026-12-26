@@ -131,3 +131,7 @@ BENCHMARK_RESULTS=../../livr-benchmark/results npm run dev
 ## Code Style
 
 Prettier config is in `.prettierrc.json`: 2 spaces, single quotes, 100 columns, ES5 trailing commas, no parentheses around a single arrow function parameter. `t/test_suite` is a copy of the LIVR spec test suite and is not formatted.
+
+## Release
+
+Bump `version` in `package.json` and `package-lock.json`, add it to `CHANGELOG.md`, commit, tag `vX.Y.Z` and push. The tag starts `.github/workflows/publish.yml`, which publishes to npm.
