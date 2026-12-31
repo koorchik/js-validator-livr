@@ -1,5 +1,8 @@
 ## CHANGELOG
 
+v2.13.5
+-   Fix: the strings `"Infinity"` and `"1e999"` passed `min_number` and `positive_decimal`, `"-Infinity"` passed `max_number`, and the output was `Infinity`. The numeric rules accept only finite numbers now and give `NOT_NUMBER` (`NOT_POSITIVE_DECIMAL` in `positive_decimal`)
+
 v2.13.4
 -   No changes in the code. Releases are published from GitHub Actions, so npm shows the provenance of the package: the commit and the workflow it was built from
 
