@@ -26,3 +26,15 @@ test('util.getFieldValue does not take inherited methods as values', () => {
   assert.equal(getFieldValue({ toString: method }, 'toString'), method);
   assert.equal(getFieldValue(Object.create(null), 'toString'), undefined);
 });
+
+test('util.looksLikeNumber accepts only finite numbers', () => {
+  const { looksLikeNumber } = LIVR.util;
+
+  for (const value of [0, -1.5, '10', ' 5 ', '1e3', true]) {
+    assert.equal(looksLikeNumber(value), true, `${value}`);
+  }
+
+  for (const value of ['abc', NaN, 'NaN', Infinity, 'Infinity', '-Infinity', '1e999']) {
+    assert.equal(looksLikeNumber(value), false, `${value}`);
+  }
+});
